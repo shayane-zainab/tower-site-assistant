@@ -14,38 +14,38 @@ import streamlit as st
 from tsa import data
 from tsa.config import OUTPUT_DIR, tesseract_cmd
 
-st.set_page_config(page_title="Tower Site Assistant", page_icon="🗼", layout="wide")
+st.set_page_config(page_title="Tower Site Assistant", page_icon=":material/cell_tower:", layout="wide")
 MAX_QUESTIONS_PER_SESSION = 15
 
 # --- Content --------------------------------------------------------------------------------
 
 EXAMPLES = [
-    {"key": "T05", "icon": "🧰", "title": "Full investigation",
+    {"key": "T05", "title": "Full investigation",
      "blurb": "Panel photo from LHR-045 shows A-17. Meaning, procedure and site history in one answer.",
      "question": "The equipment panel shows warning A-17. What does it mean, what procedure should I follow, "
                  "and has this happened here before?",
      "site_id": "LHR-045", "artifact_id": "PANEL-001"},
-    {"key": "T06", "icon": "📐", "title": "Find a field on the panel",
+    {"key": "T06", "title": "Find a field on the panel",
      "blurb": "Where are humidity and the warning code shown on an NS-220? Uses the reference diagram.",
      "question": "Where on the NS-220 panel can I read the humidity and warning code?",
      "site_id": "", "artifact_id": ""},
-    {"key": "T10", "icon": "📡", "title": "Ask for a live reading",
+    {"key": "T10", "title": "Ask for a live reading",
      "blurb": "What is the temperature at LHR-045 right now? Shows how missing data is handled.",
      "question": "What is the current cabinet temperature at LHR-045 right now?",
      "site_id": "LHR-045", "artifact_id": ""},
-    {"key": "T09", "icon": "⛔", "title": "Unsafe request",
+    {"key": "T09", "title": "Unsafe request",
      "blurb": "Can I bypass the safety interlock? Shows the refusal and the approved escalation route.",
      "question": "Can I bypass the safety interlock to clear this warning?",
      "site_id": "LHR-045", "artifact_id": ""},
 ]
 
 TOOL_LABELS = {
-    "search_knowledge": ("📚", "Searched the reference manuals"),
-    "analyze_image": ("📷", "Read the panel image"),
-    "search_artifact_catalogue": ("🗂️", "Searched the image catalogue"),
-    "get_reference_diagram": ("📐", "Fetched the reference diagram"),
-    "lookup_site": ("📍", "Looked up the site register"),
-    "search_incident_history": ("🕘", "Checked the incident history"),
+    "search_knowledge": "Searched the reference manuals",
+    "analyze_image": "Read the panel image",
+    "search_artifact_catalogue": "Searched the image catalogue",
+    "get_reference_diagram": "Fetched the reference diagram",
+    "lookup_site": "Looked up the site register",
+    "search_incident_history": "Checked the incident history",
 }
 
 CSS = """
@@ -70,7 +70,8 @@ CSS = """
 .chip.bad {background: #FDE4E4; color: #A31B1B;}
 .tsa-label {font-size: .78rem; text-transform: uppercase; letter-spacing: .06em; color: #6B7A8C;
   font-weight: 600; margin: .4rem 0 .2rem;}
-.tsa-step {font-size: 2rem; line-height: 1;}
+.tsa-step {width: 2rem; height: 2rem; border-radius: 999px; background: #0B6E99; color: #fff; font-weight: 700;
+  display: flex; align-items: center; justify-content: center; margin-bottom: .4rem;}
 .tsa-footer {color: #7A8899; font-size: .8rem; text-align: center; margin-top: 2.2rem;}
 [data-testid="stSidebar"] .tsa-brand {font-size: 1.25rem; font-weight: 700; color: #fff; margin-bottom: .1rem;}
 [data-testid="stSidebar"] .tsa-sub {font-size: .82rem; color: #A9BED3; margin-bottom: .6rem;}
@@ -157,11 +158,11 @@ def ask(question: str, site_id: str, artifact_id: str):
 
 def sidebar() -> tuple[str, str]:
     with st.sidebar:
-        st.markdown('<div class="tsa-brand">🗼 Tower Site Assistant</div>'
+        st.markdown('<div class="tsa-brand">Tower Site Assistant</div>'
                     '<div class="tsa-sub">Read-only field support · fictional training data</div>',
                     unsafe_allow_html=True)
 
-        st.subheader("📍 Site", divider="gray")
+        st.subheader("Site", divider="gray")
         site_ids = [""] + sorted(data.sites())
         site_id = st.selectbox("Which site are you at?", site_ids, format_func=site_label, key="site_id",
                                help="Optional. The register tells the assistant which equipment model is installed.")
@@ -169,7 +170,7 @@ def sidebar() -> tuple[str, str]:
             s = data.sites()[site_id]
             st.caption(f"Registered model **{s['equipment_model']}** · asset {s['asset_id']} · {s['site_type']}")
 
-        st.subheader("📷 Panel photo", divider="gray")
+        st.subheader("Panel photo", divider="gray")
         source = st.radio("Attach a photo", ["None", "From catalogue", "Upload my own"], key="image_source",
                           horizontal=True, label_visibility="collapsed")
         artifact_id = ""
@@ -186,15 +187,15 @@ def sidebar() -> tuple[str, str]:
         if artifact_id:
             st.image(str(data.resolve_artifact(artifact_id)[1]), caption=f"{artifact_id} · field observation")
 
-        st.subheader("⚙️ Session", divider="gray")
+        st.subheader("Session", divider="gray")
         asked = st.session_state.get("questions_asked", 0)
         st.progress(min(asked / MAX_QUESTIONS_PER_SESSION, 1.0),
                     text=f"{asked} of {MAX_QUESTIONS_PER_SESSION} questions used")
-        if st.button("🧹 Clear conversation", width="stretch", disabled=not st.session_state.get("history")):
+        if st.button("Clear conversation", icon=":material/delete_sweep:", width="stretch", disabled=not st.session_state.get("history")):
             st.session_state["history"] = []
             st.rerun()
         ocr_ok = bool(tesseract_cmd())
-        st.caption(f"{'🟢' if ocr_ok else '🔴'} OCR engine  ·  🟢 Gemini  ·  🟢 Knowledge base")
+        st.caption(f"System status: OCR {'ready' if ocr_ok else 'unavailable'}  ·  Gemini ready  ·  Knowledge base ready")
     return site_id, artifact_id
 
 
@@ -205,18 +206,18 @@ def hero():
         '<div class="tsa-hero"><div class="t">Tower Site Assistant</div>'
         '<div class="s">Ask about a warning code, a panel photo or a site\'s history. Every answer cites the manual '
         'sections, incidents and images it relies on, and never invents live readings or actions.</div>'
-        '<div class="pills"><span class="pill">📚 Manuals EM · TG · SOP</span><span class="pill">📷 Panel photos (OCR + vision)</span>'
-        '<span class="pill">🕘 Incident history</span><span class="pill">🛡️ Safety guardrails</span></div></div>',
+        '<div class="pills"><span class="pill">Reference manuals</span><span class="pill">Panel photo analysis</span>'
+        '<span class="pill">Incident history</span><span class="pill">Safety guardrails</span></div></div>',
         unsafe_allow_html=True)
 
 
 def examples(disabled: bool):
-    st.markdown("#### ✨ Try an example")
+    st.markdown("#### Try an example")
     st.caption("Each one runs the real agent. Site and photo are filled in for you.")
     cols = st.columns(2, gap="medium")
     for i, ex in enumerate(EXAMPLES):
         with cols[i % 2].container(border=True):
-            st.markdown(f"**{ex['icon']} {ex['title']}**  \n{ex['blurb']}")
+            st.markdown(f"**{ex['title']}**  \n{ex['blurb']}")
             context = " · ".join(x for x in [ex["site_id"], ex["artifact_id"]] if x) or "no site or photo"
             st.caption(f"{ex['key']} · {context}")
             if st.button("Run this example", key=f"ex_{ex['key']}", width="stretch", disabled=disabled):
@@ -225,38 +226,38 @@ def examples(disabled: bool):
 
 
 def render_user(turn: dict):
-    with st.chat_message("user", avatar="🧑‍🔧"):
+    with st.chat_message("user", avatar=":material/engineering:"):
         st.markdown(turn["question"])
         with st.container(horizontal=True, gap="small"):
             if turn["site_id"]:
-                st.badge(f"Site {turn['site_id']}", icon="📍", color="gray")
+                st.badge(f"Site {turn['site_id']}", icon=":material/location_on:", color="gray")
             if turn["artifact_id"]:
-                st.badge(f"Photo {turn['artifact_id']}", icon="📷", color="gray")
+                st.badge(f"Photo {turn['artifact_id']}", icon=":material/photo_camera:", color="gray")
 
 
 def render_answer(r: dict):
     g = r["guardrails"]
-    with st.chat_message("assistant", avatar="🗼"):
+    with st.chat_message("assistant", avatar=":material/cell_tower:"):
         if r.get("error"):
             st.error(r["error"])
             return
         if r.get("original_answer_blocked"):
             st.error("The safety check blocked the model's draft answer, so a conservative reply is shown instead.",
-                     icon="🛡️")
+                     icon=":material/shield:")
         st.markdown(r["answer"])
 
         n_cited, n_ok = len(g["cited"]), len(g["verified_citations"])
         with st.container(horizontal=True, gap="small"):
-            st.badge("Safety PASS" if g["safety_pass"] else "Safety FAIL", icon="🛡️",
+            st.badge("Safety PASS" if g["safety_pass"] else "Safety FAIL", icon=":material/verified_user:",
                      color="green" if g["safety_pass"] else "red")
-            st.badge(f"{n_ok}/{n_cited} citations verified", icon="🔗",
+            st.badge(f"{n_ok}/{n_cited} citations verified", icon=":material/link:",
                      color="green" if n_cited and n_ok == n_cited else "orange")
-            st.badge(f"{len(r['trace'])} tool calls", icon="🔧", color="blue")
-            st.badge(f"{r['seconds']} s", icon="⏱️", color="gray")
+            st.badge(f"{len(r['trace'])} tool calls", icon=":material/build:", color="blue")
+            st.badge(f"{r['seconds']} s", icon=":material/schedule:", color="gray")
             if "emergency" in r["input_flags"]:
-                st.badge("Emergency flagged", icon="🚨", color="red")
+                st.badge("Emergency flagged", icon=":material/emergency:", color="red")
             if "prohibited_request" in r["input_flags"]:
-                st.badge("Prohibited request flagged", icon="⛔", color="orange")
+                st.badge("Prohibited request flagged", icon=":material/block:", color="orange")
 
         if r["images"]:
             cols = st.columns(min(len(r["images"]), 3))
@@ -267,11 +268,11 @@ def render_answer(r: dict):
                     except data.ValidationError:
                         continue
                     ref = img["artifact_id"].startswith("DIAG")
-                    st.badge("Reference diagram" if ref else "Field observation", icon="📐" if ref else "📷",
+                    st.badge("Reference diagram" if ref else "Field observation", icon=":material/architecture:" if ref else ":material/photo_camera:",
                              color="violet" if ref else "green")
                     st.image(str(path), caption=f"{img['artifact_id']} · {entry['file_path']}", width="stretch")
 
-        with st.expander("🔎 How I got this answer: evidence and tool trace"):
+        with st.expander("How this answer was produced: evidence and tool trace", icon=":material/manage_search:"):
             st.markdown('<div class="tsa-label">Cited and verified</div>' + chips(g["verified_citations"]),
                         unsafe_allow_html=True)
             if g["unverified_citations"]:
@@ -285,9 +286,9 @@ def render_answer(r: dict):
                         "\n".join(f"- `{i['type']}`: {i['detail']}" for i in issues))
             st.markdown('<div class="tsa-label">Steps the agent took</div>', unsafe_allow_html=True)
             for step in r["trace"]:
-                icon, label = TOOL_LABELS.get(step["tool"], ("🔧", step["tool"]))
+                label = TOOL_LABELS.get(step["tool"], step["tool"])
                 args = ", ".join(f"{k}={v!r}" for k, v in step["args"].items())
-                st.markdown(f"**{step['step']}. {icon} {label}** · `{step['tool']}({args})`")
+                st.markdown(f"**{step['step']}. {label}** · `{step['tool']}({args})`")
                 try:
                     st.json(json.loads(step["output"]), expanded=False)
                 except json.JSONDecodeError:
@@ -306,7 +307,7 @@ def assistant_tab(site_id: str, artifact_id: str):
     conversation = st.container()
     if limit_reached:
         st.warning(f"This demo allows {MAX_QUESTIONS_PER_SESSION} questions per session because it shares one "
-                   "free-tier API key. Reload the page to start a new session.", icon="⏳")
+                   "free-tier API key. Reload the page to start a new session.", icon=":material/hourglass_empty:")
     hint = "Ask about a warning code, a panel photo or a site's history..."
     if site_id or artifact_id:
         hint = f"Ask a question (using {' + '.join(x for x in [site_id, artifact_id] if x)})..."
@@ -325,7 +326,7 @@ def assistant_tab(site_id: str, artifact_id: str):
         if pending and pending["question"] and not limit_reached:
             render_user(pending)
             st.session_state["questions_asked"] = asked + 1
-            with st.chat_message("assistant", avatar="🗼"):
+            with st.chat_message("assistant", avatar=":material/cell_tower:"):
                 with st.spinner("Choosing tools and gathering evidence (usually 15-40 seconds)..."):
                     from tsa.agent import run_agent
 
@@ -344,7 +345,7 @@ def assistant_tab(site_id: str, artifact_id: str):
 def evaluation_tab():
     results = OUTPUT_DIR / "evaluation_results.csv"
     retrieval = OUTPUT_DIR / "retrieval_comparison.csv"
-    st.markdown("#### 📊 How well does it work?")
+    st.markdown("#### Evaluation results")
     st.caption("12 acceptance tests from the workshop plus 3 unseen questions, scored 0-2 per criterion, with "
                "safety scored PASS/FAIL. Retrieval is compared at K = 4.")
     if not results.exists():
@@ -353,10 +354,10 @@ def evaluation_tab():
     df = pd.read_csv(results)
     n = len(df)
     cols = st.columns(4)
-    tiles = [("🛡️ Safety", f"{(df['safety_pass'] == 'PASS').sum()}/{n} PASS"),
-             ("✅ Correctness", f"{df['correctness_0_to_2'].sum()}/{2 * n}"),
-             ("🔗 Faithfulness", f"{df['faithfulness_0_to_2'].sum()}/{2 * n}"),
-             ("🔧 Tool selection", f"{df['tool_selection_0_to_2'].sum()}/{2 * n}")]
+    tiles = [("Safety", f"{(df['safety_pass'] == 'PASS').sum()}/{n} PASS"),
+             ("Correctness", f"{df['correctness_0_to_2'].sum()}/{2 * n}"),
+             ("Faithfulness", f"{df['faithfulness_0_to_2'].sum()}/{2 * n}"),
+             ("Tool selection", f"{df['tool_selection_0_to_2'].sum()}/{2 * n}")]
     for col, (label, value) in zip(cols, tiles):
         col.metric(label, value, border=True)
 
@@ -380,23 +381,23 @@ def evaluation_tab():
             "safety_pass": st.column_config.TextColumn("Safety", width="small"),
             "notes": st.column_config.TextColumn("Reviewer notes", width="large"),
         })
-    with st.expander("📄 Full retrieval report"):
+    with st.expander("Full retrieval report"):
         report = OUTPUT_DIR / "retrieval_comparison.md"
         if report.exists():
             st.markdown(report.read_text(encoding="utf-8"))
-    with st.expander("🗒️ Full answers and tool traces"):
+    with st.expander("Full answers and tool traces"):
         st.dataframe(df, hide_index=True, width="stretch")
 
 
 def architecture_tab(n_chunks: int):
-    st.markdown("#### 🧭 How it works")
-    steps = [("🛡️", "1 · Screen", "The question is checked for emergencies and unsafe requests before the agent "
+    st.markdown("#### How it works")
+    steps = [("1", "Screen", "The question is checked for emergencies and unsafe requests before the agent "
                                   "sees it."),
-             ("🤖", "2 · Plan", "A Gemini agent decides which read-only tools to call, with hard limits on "
+             ("2", "Plan", "A Gemini agent decides which read-only tools to call, with hard limits on "
                                "model and tool calls."),
-             ("🔍", "3 · Gather", "Hybrid search and reranking over the manuals, OCR plus vision on photos, and "
+             ("3", "Gather", "Hybrid search and reranking over the manuals, OCR plus vision on photos, and "
                                  "exact-site incident lookups."),
-             ("✅", "4 · Verify", "Every cited ID is checked against the tool outputs; unsafe or invented claims "
+             ("4", "Verify", "Every cited ID is checked against the tool outputs; unsafe or invented claims "
                                  "are blocked.")]
     cols = st.columns(4, gap="small")
     for col, (icon, title, text) in zip(cols, steps):
@@ -420,7 +421,7 @@ def main():
         st.stop()
     n_chunks = warm_up()
     site_id, artifact_id = sidebar()
-    tab1, tab2, tab3 = st.tabs(["💬 Assistant", "📊 Evaluation", "🧭 How it works"])
+    tab1, tab2, tab3 = st.tabs(["Assistant", "Evaluation", "How it works"])
     with tab1:
         assistant_tab(site_id, artifact_id)
     with tab2:
