@@ -5,6 +5,8 @@ A read-only LangChain agent that answers field-engineer questions about **fictio
 and the incident history. It cites the section, chunk, incident and image IDs it relied on. It cannot act:
 no tickets, no controls, no live telemetry.
 
+**Live app:** https://tower-site-assistant-shayane.streamlit.app
+
 JazzWorld AI Associate Program, Module 8, Session 3. The starter pack is in `Tower_Site_Workshop/` and is
 used unchanged.
 
