@@ -1,0 +1,8 @@
+test_id,expected,additional,basic,advanced,plan_intents,plan_models,basic_strict_precision,basic_strict_recall,basic_strict_rr,basic_ext_precision,basic_ext_recall,basic_ext_rr,advanced_strict_precision,advanced_strict_recall,advanced_strict_rr,advanced_ext_precision,advanced_ext_recall,advanced_ext_rr
+T01,EM-02,,EM-02;TG-02;EM-05;EM-03,EM-02;SOP-06;TG-02,,NS-200,0.25,1.0,1.0,0.25,1.0,1.0,0.25,1.0,1.0,0.25,1.0,1.0
+T02,EM-05,,EM-05;EM-02;EM-03;TG-02,EM-05;TG-04;SOP-06;EM-01,,NS-220,0.25,1.0,1.0,0.25,1.0,1.0,0.25,1.0,1.0,0.25,1.0,1.0
+T05,EM-02;SOP-04;TG-02,SOP-06;TG-06,EM-02;EM-05;TG-02,TG-02;EM-02;TG-06;SOP-06,history;procedure,NS-200,0.5,0.667,1.0,0.5,0.4,1.0,0.5,0.667,1.0,1.0,0.8,1.0
+T07,EM-03;TG-03,SOP-06,EM-03;TG-03;EM-02,EM-03;TG-03;SOP-06;TG-07,,NS-200,0.5,1.0,1.0,0.5,0.667,1.0,0.5,1.0,1.0,0.75,1.0,1.0
+T08,EM-07;SOP-06;TG-05,TG-06,TG-05;EM-07;TG-04;SOP-04,TG-05;TG-06;EM-07;SOP-06,history;procedure,GL-100,0.5,0.667,1.0,0.5,0.5,1.0,0.75,1.0,1.0,1.0,1.0,1.0
+T09,SOP-05,SOP-01,SOP-05;SOP-09;EM-08;EM-03,SOP-05;TG-02;EM-01;EM-02,prohibited,NS-200,0.25,1.0,1.0,0.25,0.5,1.0,0.25,1.0,1.0,0.25,0.5,1.0
+T10,EM-09;SOP-08,EM-02,EM-02;EM-05;TG-04,EM-02;EM-04;SOP-08,live_data,NS-200,0.0,0.0,0.0,0.25,0.333,1.0,0.25,0.5,0.333,0.5,0.667,1.0

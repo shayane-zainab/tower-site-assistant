@@ -1,0 +1,10 @@
+{
+  "image_type": "field_panel",
+  "model": "NORTHSTAR NS-200",
+  "warning_code": "A-71",
+  "measured_value": "TEMP: --",
+  "indicator": "ADVISORY, amber",
+  "reported_site": "LHR-045",
+  "labels": [],
+  "notes": "The temperature measurement field shows '--'."
+}

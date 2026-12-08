@@ -1,0 +1,10 @@
+{
+  "image_type": "field_panel",
+  "model": "NS-200",
+  "warning_code": "A-17",
+  "measured_value": "TEMP: 48 C",
+  "indicator": "ADVISORY, amber",
+  "reported_site": "LHR-045",
+  "labels": [],
+  "notes": "All text and indicators are clearly visible."
+}

@@ -1,0 +1,9 @@
+# secrets
+.env
+.streamlit/secrets.toml
+# runtime
+uploads/
+__pycache__/
+.hf_cache/
+# .cache/embeddings and .cache/vision ARE committed: they save Gemini quota on the deployed app
+*.log

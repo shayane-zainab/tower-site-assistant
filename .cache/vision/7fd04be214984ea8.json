@@ -1,0 +1,10 @@
+{
+  "image_type": "field_panel",
+  "model": "GRIDLINE GL-100",
+  "warning_code": "P-04",
+  "measured_value": "SUPPLY: ADVISORY",
+  "indicator": "ADVISORY, amber",
+  "reported_site": "KHI-012",
+  "labels": [],
+  "notes": "The warning display also shows SUPPLY: ADVISORY below the code."
+}

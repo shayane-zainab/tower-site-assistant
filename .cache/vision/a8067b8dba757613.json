@@ -1,0 +1,10 @@
+{
+  "image_type": "field_panel",
+  "model": "NORTHSTAR NS-220",
+  "warning_code": "A-17",
+  "measured_value": "HUMIDITY: 77 %RH",
+  "indicator": "ADVISORY, amber",
+  "reported_site": "LHR-045",
+  "labels": [],
+  "notes": "The panel displays warning code A-17 with an advisory status."
+}
